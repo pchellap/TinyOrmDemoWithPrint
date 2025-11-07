@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>styles/darkstyle.qss</file>
+        <file>Configs/labelLayout.json</file>
+    </qresource>
+</RCC>

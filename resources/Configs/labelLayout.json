@@ -1,0 +1,95 @@
+{
+  "LayoutName": "OrderLabel_Standard",
+  "Description": "Standard label layout for order fulfillment, including order details and a Code 39 barcode.",
+
+  "LabelDimensions": {
+    "Width": 800,   
+    "Height": 1200, 
+    "Margin": 50    
+  },
+  "Sections": [
+    {
+      "Id": "Section1_OrderID",
+      "Type": "Header",
+      "Rect": { "x": 50, "y": 50, "width": 700, "height": 100 }, 
+      "Elements": [
+        {
+          "Id": "OrderIDLabel",
+          "Type": "Text",
+          "Text": "Order ID",
+          "Rect": { "x": 60, "y": 60, "width": 250, "height": 80 }, 
+          "Font": { "Family": "Arial", "Size": 8, "Bold": false },
+          "Alignment": "AlignBottom | AlignLeft"
+        },
+        {
+          "Id": "OrderIDValue",
+          "Type": "Text",
+          "TextKey": "orderId", 
+          "Rect": { "x": 400, "y": 60, "width": 250, "height": 80 },
+          "Font": { "Family": "Arial", "Size": 8, "Bold": true },
+          "Alignment": "AlignBottom | AlignLeft"
+        }
+      ]
+    },
+    {
+      "Id": "Section2_OrderDetails",
+      "Type": "Body",
+      "Rect": { "x": 50, "y": 150, "width": 700, "height": 500 }, 
+      "Elements": [
+        {
+          "Id": "CustomerNameLabel",
+          "Type": "Text",
+          "Text": "Customer Name",
+          "Rect": { "x": 60, "y": 160, "width": 300, "height": 50 },
+          "Font": { "Family": "Arial", "Size": 4, "Bold": false },
+          "Alignment": "AlignLeft | AlignVCenter"
+        },
+        {
+          "Id": "CustomerNameValue",
+          "Type": "Text",
+          "TextKey": "customerName",
+          "Rect": { "x": 310, "y": 160, "width": 370, "height": 50 },
+          "Font": { "Family": "Arial", "Size": 6, "Bold": true },
+          "Alignment": "AlignLeft | AlignVCenter"
+        },
+        {
+          "Id": "ProductList",
+          "Type": "ItemList",
+          "Rect": { "x": 60, "y": 220, "width": 680, "height": 320 }, 
+          "HeaderFont": { "Family": "Arial", "Size": 3, "Bold": true },
+          "ItemFont": { "Family": "Arial", "Size": 3, "Bold": false },
+          "RowHeight": 20,
+          "Columns": [
+            { "Name": "Product", "WidthRatio": 0.6, "Alignment": "AlignLeft" },
+            { "Name": "Qty",     "WidthRatio": 0.15, "Alignment": "AlignRight" },
+            { "Name": "Price",   "WidthRatio": 0.25, "Alignment": "AlignRight" }
+          ]
+        },
+        {
+          "Id": "TotalValue",
+          "Type": "Text",
+          "TextKey": "totalAmount",
+          "Format": "Total: $%L1", 
+          "Rect": { "x": 400, "y": 550, "width": 280, "height": 40 }, 
+          "Font": { "Family": "Arial", "Size": 5, "Bold": true },
+          "Alignment": "AlignRight | AlignVCenter"
+        }
+      ]
+    },
+    {
+      "Id": "Section3_Barcode",
+      "Type": "Footer",
+      "Rect": { "x": 50, "y": 710, "width": 700, "height": 150 },
+      "Elements": [
+        {
+          "Id": "BarcodeArea",
+          "Type": "Barcode",
+          "BarcodeFormat": "CODE_39",
+          "ContentKey": "barcodeContentString", 
+          "ImageDimensions": { "Width": 600, "Height": 80 }, 
+          "Rect": { "x": 100, "y": 740, "width": 600, "height": 90 } 
+        }
+      ]
+    }
+  ]  
+}

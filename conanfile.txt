@@ -1,0 +1,14 @@
+[requires]
+tinyorm/0.38.1
+zxing-cpp/2.0.0
+
+[tool_requires]
+cmake/4.1.2
+ninja/1.13.1
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[layout]
+cmake_layout

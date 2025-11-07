@@ -1,0 +1,7 @@
+build
+.vscode
+.venv
+CMakeUserPresets.json
+conan_installBuildTypes.bat
+cmake_PresetBuildDeploy.bat
+runTerm.bat
